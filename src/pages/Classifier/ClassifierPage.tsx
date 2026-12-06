@@ -9,7 +9,6 @@ import {
   type ReactElement,
 } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import ReactMarkdown from "react-markdown";
 import {
   ArrowUp,
   Camera,
@@ -27,6 +26,7 @@ import type { AssistantMode, ConversationMessage } from "../../types/conversatio
 import { useVisionSession } from "../../features/vision/use-vision-session";
 import { VISION_MODELS } from "../../features/vision/model-registry";
 import AssistantModePicker from "./AssistantModePicker";
+import AssistantReply from "./AssistantReply";
 import { WORKSPACE_CONTENT } from "../../content/workspace";
 import useConversations from "../../hooks/useConversations";
 import {
@@ -340,24 +340,7 @@ function ConversationView({ language, session, newMode, setNewMode, progressOpen
                       )}
                       {message.text &&
                         (message.role === "assistant" && (message.source === "online" || !message.mode || message.mode === "online") ? (
-                          <div className="sl-message__markdown">
-                            <ReactMarkdown
-                              skipHtml
-                              components={{
-                                a: ({ children, href }): ReactElement => (
-                                  <a
-                                    href={href}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    {children}
-                                  </a>
-                                ),
-                              }}
-                            >
-                              {message.text}
-                            </ReactMarkdown>
-                          </div>
+                          <AssistantReply text={message.text} language={language} />
                         ) : (
                           <p className="sl-message__text">{message.text}</p>
                         ))}

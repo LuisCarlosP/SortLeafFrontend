@@ -270,6 +270,35 @@
 }
 .sl-message__markdown p {
   margin-block: 0 14px;
+  white-space: pre-line;
+}
+.sl-message__table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 12px 18px;
+  border: 1px solid #d7dfd3;
+  border-radius: 8px;
+}
+.sl-message__table:focus-visible {
+  outline: 2px solid var(--sl-forest);
+  outline-offset: 2px;
+}
+.sl-message__table table {
+  width: 100%;
+  border-collapse: collapse;
+  line-height: 1.55;
+}
+.sl-message__table :is(th, td) {
+  min-width: 8rem;
+  padding: .55rem .75rem;
+  text-align: start;
+  vertical-align: top;
+}
+.sl-message__table th {
+  background: #edf1e7;
+}
+.sl-message__table td {
+  border-top: 1px solid #d7dfd3;
 }
 .sl-message__markdown :where(h1, h2, h3) {
   font-family: var(--sl-font-display);
